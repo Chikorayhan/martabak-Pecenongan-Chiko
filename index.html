@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martabak Pecenongan 78 | Luxury</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .cart-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#C6A75E;
+    color:#fff;
+    padding:15px 25px;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.3s;
+    z-index:3000;
+}
+
+.cart-count{
+    background:#000;
+    color:#fff;
+    padding:4px 8px;
+    border-radius:20px;
+    margin-left:8px;
+    font-size:12px;
+    transition:0.3s;
+}
+
+.cart-bounce{
+    animation:bounce 0.5s ease;
+}
+
+@keyframes bounce{
+    0%{ transform:scale(1); }
+    40%{ transform:scale(1.3); }
+    100%{ transform:scale(1); }
+}
+
+.fly-img{
+    position:fixed;
+    width:80px;
+    height:80px;
+    border-radius:15px;
+    pointer-events:none;
+    transition:all 0.8s cubic-bezier(.65,-0.25,.25,1.35);
+    z-index:4000;
+}
+.gold-sweep {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    background: linear-gradient(
+        90deg,
+        #C6A75E 0%,
+        #F4E2B5 25%,
+        #ffffff 50%,
+        #F4E2B5 75%,
+        #C6A75E 100%
+    );
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShine 10s linear infinite;
+}
+
+@keyframes goldShine {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#fff;color:#222;overflow-x:hidden}
+@keyframes fadeUp {
+from {transform:translateY(30px);opacity:0;}
+to {transform:translateY(0);opacity:1;}
+}
+
+/* HEADER */
+header{
+position:fixed;width:100%;top:0;left:0;
+display:flex;justify-content:space-between;
+padding:18px 8%;
+background:rgba(255, 255, 255, 0.95);
+border-bottom:1px solid #eee;
+z-index:1000;
+}
+header h1{color:#C6A75E;font-size:20px}
+nav a{margin-left:20px;text-decoration:none;color:#333}
+
+/* HERO SLIDER */
+.hero{
+margin-top:70px;
+position:relative;
+height:90vh;
+overflow:hidden;
+}
+.slide{
+position:absolute;width:100%;height:100%;
+background-size:cover;background-position:center;
+opacity:0;transform:scale(1.05);
+transition:opacity 1.5s ease, transform 6s ease;
+}
+.slide.active{
+opacity:1;
+transform:scale(1);
+}
+.overlay{
+position:absolute;width:100%;height:100%;
+background:rgba(255,255,255,0.75);
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+text-align:center;
+}
+.overlay h2{font-size:48px;color:#C6A75E}
+.overlay p{margin:20px 0;color:#555}
+.btn{
+padding:12px 30px;background:#C6A75E;
+color:#fff;border:none;border-radius:30px;
+cursor:pointer;font-weight:600;transition:0.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+/* SECTION */
+section{padding:80px 8%}
+.section-title{text-align:center;margin-bottom:40px;color:#C6A75E}
+
+/* FILTER */
+.filter-buttons{text-align:center;margin-bottom:30px}
+.filter-buttons button{
+margin:5px;padding:8px 20px;
+border:none;border-radius:20px;
+background:#eee;cursor:pointer;
+}
+.filter-buttons button.active{
+background:#C6A75E;color:#fff;
+}
+
+/* MENU GRID */
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+.card{
+background:#fff;border:1px solid #eee;
+border-radius:20px;overflow:hidden;
+transition:0.3s;
+}
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card:hover{
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transform:translateY(-5px);
+}
+
+.topping-group{
+    margin-top:10px;
+    text-align:left;
+    font-size:14px;
+}
+
+.note-input{
+    width:100%;
+    padding:8px;
+    margin-top:8px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    font-size:13px;
+}
+/* CART */
+.cart{
+position:fixed;right:0;top:0;
+width:350px;height:100%;
+background:#fff;padding:20px;
+box-shadow:-5px 0 20px rgba(0,0,0,0.1);
+transform:translateX(100%);
+transition:0.4s;
+overflow-y:auto;z-index:2000;
+}
+.cart.active{transform:translateX(0)}
+.cart h3{color:#C6A75E;margin-bottom:15px}
+.cart-item{margin-bottom:10px}
+.cart-total{margin-top:15px;font-weight:600}
+
+.cart-btn{
+position:fixed;bottom:20px;right:20px;
+background:#C6A75E;color:#fff;
+padding:15px 20px;border-radius:50px;
+cursor:pointer;font-weight:600;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+input, textarea{
+width:100%;padding:10px;margin:10px 0;
+border-radius:10px;border:1px solid #ddd;
+}
+
+footer{
+text-align:center;padding:25px;
+background:#f4f4f4;color:#777;
+}
+
+@media(max-width:768px){
+.overlay h2{font-size:30px}
+.cart{width:100%}
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+
+<header>
+<h1>Martabak Pecenongan 78</h1>
+<nav>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>       
+<!-- HERO -->
+<div class="hero">
+<div class="slide active" style="background-image:url('https://www.marketing.co.id/wp-content/uploads/2022/08/Bertahan-Arungi-Kompetisi-Bisnis-Kuliner-Selama-62-tahun-Martabak-Pecenongan-78.jpg')"></div>
+
+<div class="overlay">
+   <h2 class="gold-sweep">Luxury Taste Since 1978</h2>
+   <p>Premium • Elegant • Authentic</p>
+   <button class="btn" onclick="openCart()">Order Now</button>
+</div>
+</div>
+<section class="promo-section">
+   <h2>Golden Week Special</h2>
+   <p>Dapatkan Diskon 10% untuk semua menu</p>
+</section>
+<!-- MENU -->
+<section id="menu">
+<h2 class="section-title">Signature Gallery</h2>
+
+<div class="filter-buttons">
+<button class="active" onclick="filterMenu('all', event)">All</button>
+<button onclick="filterMenu('manis', event)">Martabak Manis</button>
+<button onclick="filterMenu('telur', event)">Martabak Telur</button>
+<button onclick="filterMenu('barengan', event)">Martabak Paket Barengan (4 Bundling)</button>
+<button onclick="filterMenu('gulung', event)">Martabak Gulung</button>
+<button onclick="filterMenu('marlung', event)">Marlung Menu Bandling</button>
+</div>
+
+<div class="menu-grid">
+
+<div class="card manis">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/9ddef744-fe2f-4c74-90c2-4caf1ccfa30e_a02cbe75e11823bebc037da2f793c48b1568eca8.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Klasik Keju Coklat</h3>
+<p>Rp 90.000</p>
+<button class="btn" onclick="addToCart('Martabak Klasik Keju Coklat',90000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card manis">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/9601be86-e401-4d37-8cc3-9d4e1c1906e5_a1dd01c4e17c2ddfec5e9ce39d8e471aafc4c153.jpg?auto=format">
+<div class="card-content">
+<h3>Red Velvet Nutella Keju</h3>
+<p>Rp 90.000</p>
+<button class="btn" onclick="addToCart('Red Velvet Nutella Keju',90000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card manis">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/b4e02120-2faf-40d3-b43b-4aa955784eb1_menu-item-image_1660540777060.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Sultan Ovomaltine Keju</h3>
+<p>Rp 80.000</p>
+<button class="btn" onclick="addToCart('Martabak Sultan Ovomaltine Keju',80000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card manis">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/1b88d78e-8c1c-4a5d-9296-bbe3363e730b_menu-item-image_1671013232569.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Klasik 1/2 Keju + 1/2 Coklat Kacang Wijen Keju (Komplit)</h3>
+<p>Rp 90.000</p>
+<button class="btn" onclick="addToCart('Martabak Klasik 1/2 Keju + 1/2 Coklat Kacang Wijen Keju (Komplit)',90000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card manis">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/ab7d3119-5a34-41d0-8705-f6639cc5a1bf_3ceccd03-5eb8-4c86-a847-7f227eeeb750_master-menu-item-image_1579518630115.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak 1/2 Nutella + 1/2 Keju</h3>
+<p>Rp 120.000</p>
+<button class="btn" onclick="addToCart('Martabak 1/2 Nutella + 1/2 Keju',120000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card manis">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/d45fc34a-9421-4a8b-b8cb-dd07df382998_7198aac5-f727-4436-95ca-128a78a6dc0b.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Klasik Keju</h3>
+<p>Rp 85.000</p>
+<button class="btn" onclick="addToCart('Martabak Klasik Keju',85000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card telur">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/46a917e4-9b4a-45e8-b4a4-df186d360b3d_e720c8cd-59c9-426a-959c-16ddc83df824.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Spesial 2 Telor Daging Sapi</h3>
+<p>Rp 75.000</p>
+<button class="btn" onclick="addToCart('Martabak Spesial 2 Telor Daging Sapi',75000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card telur">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/ed8f4c3d-40e2-4ba7-996a-1dccf4a4b6eb_9060f2b4-c368-467f-b8a8-c17a7e7f0593.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Spesial 3 Telor Daging Sapi</h3>
+<p>Rp 85.000</p>
+<button class="btn" onclick="addToCart('Martabak Spesial 3 Telor Daging Sapi',85000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card telur">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/020bb500-52bc-4ddb-a702-b7d0b1b643f5_dae47e06-1376-44d0-9057-38c5abb63e74.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Spesial 4 Telor Daging Sapi</h3>
+<p>Rp 95.000</p>
+<button class="btn" onclick="addToCart('Martabak Spesial 4 Telor Daging Sapi',95000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card barengan ">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/02f4a725-a38c-440d-a2bf-2624ff9ef432_menu-item-image_1750931283722.jpg?auto=format">
+<div class="card-content">
+<h3>MPaket Barengan 1 (1 Klasik : 1/2Keju + 1/2CKW, 1 Tipker Nutell, 2 Mrtbk 3 Telor)</h3>
+<p>Rp 259.000</p>
+<button class="btn" onclick="addToCart('MPaket Barengan 1',259000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card barengan ">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/f21f4005-5b87-4ee7-b54a-7e1f8e050598_menu-item-image_1750931289695.jpg?auto=format">
+<div class="card-content">
+<h3>Paket Barengan 2 (1 Martabak Coklat Kacang, 1 Martabak Keju, 2 Martabak 3 Telor)</h3>
+<p>Rp 269.000</p>
+<button class="btn" onclick="addToCart('Paket Barengan 2',269000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card gulung ">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/d295f96a-b3b3-48bf-bbb0-b7aa0bb22eed_f7dda216f7207d789df4a06b07d95fbb96927416.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Gulung Klasik Cokelat Keju</h3>
+<p>Rp 95.000</p>
+<button class="btn" onclick="addToCart('Martabak Gulung Klasik Cokelat Keju',95000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card gulung ">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/f33fdf6b-d558-44ab-aef5-7d7fbec31caf_bf978d2ddfab19585fc1f2a2e912441b37337100.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Gulung Pandan / Red Keju</h3>
+<p>Rp 100.000</p>
+<button class="btn" onclick="addToCart('Martabak Gulung Pandan / Red Keju',100000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card gulung">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/3d155474-b07f-4488-9a86-5249d51b4f82_a4a8bb8462f43616601b9ac9737d46010ecc097b.jpg?auto=format">
+<div class="card-content">
+<h3>Martabak Gulung Pandan / Red Nutella Keju</h3>
+<p>Rp 140.000</p>
+<button class="btn" onclick="addToCart('Martabak Gulung Pandan / Red Nutella Keju',140000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card marlung">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/ff3db755-9ea0-433e-8477-d2fdadaa3c0c_99dfbeb003e7ea85a302346d819c88efe5ad5508.png?auto=format">
+<div class="card-content">
+<h3>Sensasi Marlung Ceria (Martabak Gulung Klasik Keju + Martabak 3 Telur)</h3>
+<p>Rp 170.000</p>
+<button class="btn" onclick="addToCart('Sensasi Marlung Ceria (Martabak Gulung Klasik Keju + Martabak 3 Telur)',170000,this)">Tambah</button>
+</div>
+</div>
+
+<div class="card marlung">
+<img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/f47a495e-b873-4cc9-83ff-98aa9b7d82a6_cd3d57160fe86996f062af72540aa0671993bfba.png?auto=format">
+<div class="card-content">
+<h3>Sensasi Bahagia (Marlung Pandan/Red Velvet Coklat Keju +Martabak 3Telur)</h3>
+<p>Rp 170.000</p>
+<button class="btn" onclick="addToCart('Sensasi Bahagia (Marlung Pandan/Red Velvet Coklat Keju +Martabak 3Telur)',170000,this)">Tambah</button>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p style="text-align:center;line-height:2">
+📍 Jl. Pecenongan No.78, Jakarta<br>
+📞 0812-3456-7890<br>
+✉ info@martabakpecenongan78.com<br>
+📷 Instagram: @martabakpecenongan78
+</p>
+</section>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h3>Keranjang</h3>
+<div id="cartItems"></div>
+<div class="cart-total" id="total"></div>
+<input type="text" id="promoCode" placeholder="Masukkan kode promo">
+<button class="btn" onclick="applyPromo()" style="margin-top:8px;width:100%">Gunakan Promo</button>
+<p id="promoInfo" style="margin-top:8px;font-size:14px;color:green"></p>
+<input type="text" id="nama" placeholder="Nama">
+<textarea id="alamat" placeholder="Alamat"></textarea>
+
+<button class="btn" onclick="checkout()">Checkout via WhatsApp</button>
+</div>
+<div class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></div>
+<script>
+// =======================
+// INITIALIZATION
+// =======================
+let cart = [];
+
+// SLIDER
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 4000);
+
+// FILTER
+function filterMenu(category, e) {
+    document.querySelectorAll(".filter-buttons button").forEach(btn => btn.classList.remove("active"));
+    e.target.classList.add("active");
+
+    document.querySelectorAll(".card").forEach(card => {
+        if (category === "all") {
+            card.style.display = "block";
+        } else {
+            card.style.display = card.classList.contains(category) ? "block" : "none";
+        }
+    });
+}
+
+// OPEN/CLOSE CART
+function openCart() {
+    document.getElementById("cart").classList.toggle("active");
+}
+
+// =======================
+// PROMO DATA
+// =======================
+let promoList = {
+    "HEMAT50": 0.50,
+    "DISKON20": 0.20,
+    "MARTABAK5": 0.05
+};
+
+let activePromo = null;
+
+// =======================
+// UTILITY FUNCTIONS
+// =======================
+
+function formatRupiah(number) {
+    return "Rp " + number.toLocaleString("id-ID");
+}
+
+function addToCart(name, price, btn) {
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name, price, qty: 1 });
+    }
+
+    updateCart();
+
+    // UPDATE COUNTER
+    let count = document.getElementById("cartCount");
+    count.innerText = cart.length;
+
+    // BOUNCE EFFECT
+    count.classList.add("cart-bounce");
+    setTimeout(() => count.classList.remove("cart-bounce"), 500);
+
+    // FLY TO CART EFFECT (only if btn is provided)
+    if (btn) {
+        let img = btn.closest(".card").querySelector("img");
+        let cartBtn = document.querySelector(".cart-content");
+
+        let clone = img.cloneNode(true);
+        clone.classList.add("fly-img");
+
+        let rect = img.getBoundingClientRect();
+        clone.style.left = rect.left + "px";
+        clone.style.top = rect.top + "px";
+
+        document.body.appendChild(clone);
+
+        setTimeout(() => {
+            let cartRect = cartBtn.getBoundingClientRect();
+            clone.style.left = cartRect.left + "px";
+            clone.style.top = cartRect.top + "px";
+            clone.style.width = "20px";
+            clone.style.height = "20px";
+            clone.style.opacity = "0.5";
+        }, 50);
+
+        setTimeout(() => {
+            clone.remove();
+        }, 900);
+    }
+}
+
+function removeItem(name) {
+    cart = cart.filter(item => item.name !== name);
+    updateCart();
+}
+
+function updateCart() {
+    let items = document.getElementById("cartItems");
+    let totalDiv = document.getElementById("total");
+
+    items.innerHTML = "";
+    let subtotal = 0;
+
+    cart.forEach(item => {
+        let itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+
+        items.innerHTML += `
+        <div class='cart-item'>
+            ${item.name} (${item.qty}x)<br>
+            ${formatRupiah(itemTotal)}
+            <br>
+            <button onclick="removeItem('${item.name}')" 
+            style="background:red;color:#fff;border:none;padding:4px 8px;border-radius:6px;margin-top:5px">
+            Hapus
+            </button>
+            <hr>
+        </div>`;
+    });
+
+    let discount = 0;
+
+    if (activePromo) {
+        discount = subtotal * promoList[activePromo];
+    }
+
+    let finalTotal = subtotal - discount;
+
+    totalDiv.innerHTML = `
+        Subtotal: ${formatRupiah(subtotal)}<br>
+        Diskon: -${formatRupiah(discount)}<br>
+        <strong>Total: ${formatRupiah(finalTotal)}</strong>
+    `;
+}
+
+
+// =======================
+// APPLY PROMO
+// =======================
+function applyPromo() {
+    let code = document.getElementById("promoCode").value.toUpperCase();
+    let info = document.getElementById("promoInfo");
+
+    if (promoList[code]) {
+        activePromo = code;
+        info.innerHTML = "Kode promo berhasil digunakan ✔";
+        info.style.color = "green";
+    } else {
+        activePromo = null;
+        info.innerHTML = "Kode promo tidak valid ✖";
+        info.style.color = "red";
+    }
+
+    updateCart();
+}
+
+// =======================
+// WHATSAPP CHECKOUT
+// =======================
+function checkout() {
+    if (cart.length === 0) {
+        alert("Keranjang kosong");
+        return;
+    }
+
+    let nama = document.getElementById("nama").value;
+    let alamat = document.getElementById("alamat").value;
+
+    let pesan = "Halo Martabak Pecenongan 78,%0A%0A";
+    pesan += "Pesanan:%0A";
+
+    let subtotal = 0;
+
+    cart.forEach(item => {
+        let itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        pesan += `- ${item.name} (${item.qty}x) = ${formatRupiah(itemTotal)}%0A`;
+    });
+
+    let discount = activePromo ? subtotal * promoList[activePromo] : 0;
+    let finalTotal = subtotal - discount;
+
+    pesan += "%0ASubtotal: " + formatRupiah(subtotal) + "%0A";
+    pesan += "Diskon: -" + formatRupiah(discount) + "%0A";
+    pesan += "Total: " + formatRupiah(finalTotal) + "%0A";
+
+    if (activePromo) {
+        pesan += "Kode Promo: " + activePromo + "%0A";
+    }
+
+    pesan += "%0ANama: " + nama + "%0AAlamat: " + alamat;
+
+    window.open("https://wa.me/6281959633162?text=" + pesan, "_blank");
+}
+</script>
+
+<footer>
+© 2026 Martabak Pecenongan 78 — Luxury Brand Experience
+</footer>
+
+</body>
+</html>
